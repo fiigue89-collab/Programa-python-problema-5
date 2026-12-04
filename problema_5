@@ -1,0 +1,82 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+# Función para calcular y mostrar resultados
+def calcular():
+    resultado.delete("1.0", tk.END)
+
+    for i in range(4):
+        try:
+            nombre = nombres[i].get()
+
+            lunes = float(horas[i][0].get())
+            martes = float(horas[i][1].get())
+            miercoles = float(horas[i][2].get())
+            jueves = float(horas[i][3].get())
+            viernes = float(horas[i][4].get())
+
+            total = lunes + martes + miercoles + jueves + viernes
+
+            if total > 40:
+                clasificacion = "Sobretiempo"
+            else:
+                clasificacion = "Horario estándar"
+
+            resultado.insert(
+                tk.END,
+                f"Nombre: {nombre}\n"
+                f"Total horas: {total}\n"
+                f"Clasificación: {clasificacion}\n"
+                f"{'-'*30}\n"
+            )
+
+        except ValueError:
+            messagebox.showerror(
+                "Error",
+                f"Verifique los datos del recurso {i+1}"
+            )
+            return
+
+# Ventana principal
+ventana = tk.Tk()
+ventana.title("Control de Horas Semanales")
+ventana.geometry("700x500")
+
+# Encabezados
+encabezados = ["Nombre", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+for j, texto in enumerate(encabezados):
+    ttk.Label(ventana, text=texto).grid(row=0, column=j, padx=5, pady=5)
+
+nombres = []
+horas = []
+
+# Crear campos para 4 recursos
+for i in range(4):
+    entry_nombre = ttk.Entry(ventana)
+    entry_nombre.grid(row=i+1, column=0, padx=5, pady=5)
+
+    nombres.append(entry_nombre)
+
+    fila_horas = []
+
+    for j in range(5):
+        entry_hora = ttk.Entry(ventana, width=8)
+        entry_hora.grid(row=i+1, column=j+1, padx=5, pady=5)
+        fila_horas.append(entry_hora)
+
+    horas.append(fila_horas)
+
+# Botón calcular
+btn_calcular = ttk.Button(
+    ventana,
+    text="Calcular Horas",
+    command=calcular
+)
+btn_calcular.grid(row=6, column=0, columnspan=6, pady=10)
+
+# Área de resultados
+resultado = tk.Text(ventana, height=12, width=80)
+resultado.grid(row=7, column=0, columnspan=6, padx=10, pady=10)
+
+ventana.mainloop()
